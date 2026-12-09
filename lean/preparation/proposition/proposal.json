@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $d$, does the set $L_d$ of real $d\\times d$ bracelet bistochastic matrices form a monoid under ordinary matrix multiplication?",
+      "id": "dimension-and-carrier",
+      "lean_fragment": "def IsBraceletBistochastic {d : ℕ} (B : Matrix (Fin d) (Fin d) ℝ) : Prop :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A real matrix $B=(B_{jk})_{1\\le j,k\\le d}$ is bistochastic if $B_{jk}\\ge 0$ for all $j,k$, $\\sum_{j=1}^{d}B_{jk}=1$ for each $k$, and $\\sum_{k=1}^{d}B_{jk}=1$ for each $j$.",
+      "id": "bistochasticity",
+      "lean_fragment": "B ∈ doublyStochastic ℝ (Fin d) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2\\max_{1\\le j\\le d}\\sqrt{B_{jk}B_{jl}}\\ \\le\\ \\sum_{j=1}^{d}\\sqrt{B_{jk}B_{jl}}.",
+      "id": "column-bracelet-inequalities",
+      "lean_fragment": "(∀ k l : Fin d, k ≠ l →\n    2 * (⨆ j, Real.sqrt (B j k * B j l)) ≤ ∑ j, Real.sqrt (B j k * B j l))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2\\max_{1\\le l\\le d}\\sqrt{B_{jl}B_{kl}}\\ \\le\\ \\sum_{l=1}^{d}\\sqrt{B_{jl}B_{kl}}.",
+      "id": "row-bracelet-inequalities",
+      "lean_fragment": "(∀ j k : Fin d, j ≠ k →\n    2 * (⨆ l, Real.sqrt (B j l * B k l)) ≤ ∑ l, Real.sqrt (B j l * B k l))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that $I_d\\in L_d$",
+      "id": "identity",
+      "lean_fragment": "∀ d : ℕ, IsBraceletBistochastic (1 : Matrix (Fin d) (Fin d) ℝ) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and that $AB\\in L_d$ for every $A,B\\in L_d$.",
+      "id": "ordinary-product-closure",
+      "lean_fragment": "∀ A B : Matrix (Fin d) (Fin d) ℝ,\n      IsBraceletBistochastic A → IsBraceletBistochastic B →\n        IsBraceletBistochastic (A * B)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-28488f0c59ccb7408801bf90706f275930993d76",
+  "reading": {
+    "en": {
+      "contribution": "The statement fixes Conjecture 9 as an exact proposition. In each dimension the identity belongs to the bracelet bistochastic class and every ordinary product of two members belongs to the same class.",
+      "credit": "Grzegorz Rajchel-Mieldzioć, Kamil Korzekwa, Zbigniew Puchała and Karol Życzkowski pose Conjecture 9 in arXiv:2101.11288v1, posted January 27, 2021. Theorem 8 in that version proves closure when one factor is factorisable. The TrureTuring declaration bracelet_monoid at the cited fixed commit provides the later full formal proof.",
+      "motivation": "The authors introduce bracelet inequalities as consequences of unitarity and ask whether they are stable under composition of bistochastic transitions. In dimension three L₃ equals U₃, so an affirmative answer also shows that all order-three unistochastic matrices form a monoid.",
+      "statement": "For every positive integer $d$, does the set $L_d$ of real $d\\times d$ bracelet bistochastic matrices form a monoid under ordinary matrix multiplication? The conjecture asserts that $I_d\\in L_d$ and that $AB\\in L_d$ for every $A,B\\in L_d$.",
+      "title": "The monoid conjecture for bracelet bistochastic matrices (Conjecture 9)"
+    },
+    "zh": {
+      "contribution": "冻结目标刻画猜想 9 的肯定命题。在每个维数，单位矩阵属于手链双随机矩阵集合，且任意两个成员的普通矩阵乘积仍属于该集合。",
+      "credit": "Grzegorz Rajchel-Mieldzioć、Kamil Korzekwa、Zbigniew Puchała 和 Karol Życzkowski 在 2021 年 1 月 27 日发布的 arXiv:2101.11288v1 中提出猜想 9。该版定理 8 证明一个因子可分解时的乘积闭包。TrureTuring 在所引固定提交中的 bracelet_monoid 声明给出后来的一般形式化证明。",
+      "motivation": "作者由酉性引出手链不等式，并询问双随机转移在复合后是否仍满足这些不等式。三阶手链矩阵与三阶酉随机矩阵的集合相同，所以肯定答案也可推出全体三阶酉随机矩阵构成幺半群。",
+      "statement": "对每个正整数 $d$，实 $d\\times d$ 手链双随机矩阵的集合 $L_d$ 在普通矩阵乘法下是否构成幺半群？该猜想断言 $I_d\\in L_d$，并且对任意 $A,B\\in L_d$，有 $AB\\in L_d$。",
+      "title": "手链双随机矩阵的幺半群猜想（猜想 9）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-022629-1422-BraceletBistochasticMatrixMonoid",
+  "review_scope": {
+    "boundary_cases": "The empty matrix at d = 0 is unique and is the identity. Both pair conditions are vacuous at d = 0 and d = 1. Zero overlaps and equality in the bounds are included.",
+    "correspondence": {
+      "conclusion": "The identity is in L_d, and for every such pair the ordinary product AB is in L_d.",
+      "correspondence": "Relabel 1,…,d by Fin d. The Mathlib doubly stochastic predicate expands to Eq. (3). Each finite supremum equals the maximum as a pair exists only in a nonempty index type. Matrix associativity gives the monoid law, so identity membership and ordinary product closure express the full conjecture.",
+      "definitions": "A bracelet matrix is real, square and bistochastic, with the column and row overlap inequalities of Eqs. (9a) and (9b).",
+      "hypotheses": "For the product, both real factors have the same order d and each satisfies the full bracelet predicate. The identity assertion has no membership premise.",
+      "reviewer": "site-review-10_YNqPkuHkMORg8o4_RPE4t66DByO7CtkJ536oRujk",
+      "scope": "Every positive dimension, with a trivial zero-dimensional extension. Section V’s two circulant lift questions and star-shapedness questions, and Section IV.B’s doubly circulant monoid conjecture, have separate claims and different predicates.",
+      "source_statement": "arXiv:2101.11288v1, § III.A, Conjecture 9, printed and PDF page 5. Definitions 1 and 7 are printed and PDF pages 3 and 4."
+    },
+    "dependencies": "The original proposition uses Mathlib for real square roots, doubly stochastic matrices and matrix multiplication. The later proof is a single application of the pinned TrureTuring bracelet_monoid declaration.",
+    "domains": "Natural d, matrices Fin d × Fin d over the reals, real entry products and real square roots. Distinct-index conditions are universal within the chosen dimension.",
+    "nonvacuity": "Identity and permutation matrices are members in every dimension, and the order-two flat matrix gives an instance with nonzero overlap in both inequality families.",
+    "preparer": "site-publication-28488f0c59ccb7408801bf90706f275930993d76",
+    "reviewer": "site-review-10_YNqPkuHkMORg8o4_RPE4t66DByO7CtkJ536oRujk",
+    "source_sha256": "586fa59293b6cb05b1ea154cf1c103ba3f6709bd082c42fab3b7d2fa2c51a1f5",
+    "target_digest": "79051b90c194357ead375a51eae3ccc4449aa2317c6a7ed806aa7fa9d1023384"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Grzegorz Rajchel-Mieldzioć",
+      "Kamil Korzekwa",
+      "Zbigniew Puchała",
+      "Karol Życzkowski"
+    ],
+    "locator": "§ III.A, Conjecture 9 (p. 5). Definition 1, Eq. (3) (p. 3), and Definition 7, Eqs. (9a)–(9b) (p. 4).",
+    "path": "README.md",
+    "prior_credit": "In arXiv:2101.11288v1, Rajchel-Mieldzioć, Korzekwa, Puchała and Życzkowski prove in Theorem 8 that a factorisable bistochastic matrix and a bracelet matrix have bracelet products in both orders. They report numerical evidence for full bracelet closure, highlighting d = 3 in § IV.A. The d = 1 case is a singleton and § V gives L₂ = B₂, so closure in d = 2 follows from bistochastic closure. The proof after Lemma 21 establishes closure for the circulant subfamily at d = 3. TrureTuring later formalized all-dimensional identity membership and product closure in the pinned declaration cited below.",
+    "revision": "28488f0c59ccb7408801bf90706f275930993d76",
+    "sha256": "586fa59293b6cb05b1ea154cf1c103ba3f6709bd082c42fab3b7d2fa2c51a1f5"
+  },
+  "source_digest": "586fa59293b6cb05b1ea154cf1c103ba3f6709bd082c42fab3b7d2fa2c51a1f5",
+  "sources": {
+    "README.md": {
+      "sha256": "586fa59293b6cb05b1ea154cf1c103ba3f6709bd082c42fab3b7d2fa2c51a1f5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Convex.DoublyStochasticMatrix\nimport Mathlib.Analysis.Real.Sqrt\n\nopen scoped BigOperators\n\n/-- The bistochasticity and distinct-pair inequalities of Definition 7. -/\ndef IsBraceletBistochastic {d : ℕ} (B : Matrix (Fin d) (Fin d) ℝ) : Prop :=\n  B ∈ doublyStochastic ℝ (Fin d) ∧\n  (∀ k l : Fin d, k ≠ l →\n    2 * (⨆ j, Real.sqrt (B j k * B j l)) ≤ ∑ j, Real.sqrt (B j k * B j l)) ∧\n  (∀ j k : Fin d, j ≠ k →\n    2 * (⨆ l, Real.sqrt (B j l * B k l)) ≤ ∑ l, Real.sqrt (B j l * B k l))\n\n/-- Conjecture 9 of Rajchel-Mieldzioć, Korzekwa, Puchała and Życzkowski. -/\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, IsBraceletBistochastic (1 : Matrix (Fin d) (Fin d) ℝ) ∧\n    ∀ A B : Matrix (Fin d) (Fin d) ℝ,\n      IsBraceletBistochastic A → IsBraceletBistochastic B →\n        IsBraceletBistochastic (A * B)\n",
+    "state": "preparing",
+    "target_digest": "79051b90c194357ead375a51eae3ccc4449aa2317c6a7ed806aa7fa9d1023384"
+  },
+  "target_id": "proposition"
+}

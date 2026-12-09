@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The extra case d = 0 has exactly one matrix, its identity. There are no entry, normalization or bracelet obligations for that matrix, and its product with itself is itself.",
+      "clause": "dimension-and-carrier",
+      "conclusion": "The same class of real square matrices supplies the identity and both arbitrary factors in the target.",
+      "definitions": "Fin d indexes both rows and columns. Relabeling 1,…,d as 0,…,d−1 preserves entries, sums, square root products and multiplication.",
+      "dependencies": "arXiv:2101.11288v1, Definition 1 and Definition 7 fix the carrier. Mathlib gives real matrices indexed by Fin d.",
+      "hypotheses": "The entries are real. The original carrier permits every finite size, including matrices with zero entries.",
+      "nonvacuity": "In every positive dimension, for example, permutation matrices satisfy all the conditions. In dimension two the positive-entry flat matrix also satisfies them.",
+      "quantifiers": "The source uses every positive integer d. The target quantifies over all natural d, with the positive scope recovered at each d ≥ 1.",
+      "scope_and_credit": "The four authors pose Conjecture 9 for the entire bracelet class. Section IV.B separately discusses a circulant unistochastic subfamily.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For d = 1 the entry must be one. For d = 0 the row and column sum conditions have no instances.",
+      "clause": "bistochasticity",
+      "conclusion": "The target requires bistochasticity of I and of AB as part of bracelet class membership.",
+      "definitions": "Mathlib mem_doublyStochastic_iff_sum expands the predicate into entrywise nonnegativity, row normalization and column normalization.",
+      "dependencies": "Definition 1 and Eq. (3), p. 3, supply this requirement. The frozen target imports Mathlib.Analysis.Convex.DoublyStochasticMatrix.",
+      "hypotheses": "The clause is conjoined with both bracelet inequality families. No lower bound beyond zero is imposed on entries.",
+      "nonvacuity": "The identity and every permutation matrix satisfy the entry and normalization conditions in any positive dimension.",
+      "quantifiers": "Each of the d rows and d columns has sum one, and every entry is nonnegative.",
+      "scope_and_credit": "Definition 7 of Rajchel-Mieldzioć, Korzekwa, Puchała and Życzkowski starts with a bistochastic matrix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There are no distinct columns for d = 0 or d = 1. A product equal to zero has square root zero, and equality in the bracelet inequality is allowed.",
+      "clause": "column-bracelet-inequalities",
+      "conclusion": "The inequality compares twice the greatest column overlap with the sum of all column overlaps.",
+      "definitions": "Every entry product is nonnegative by bistochasticity. In any instantiated pair, Fin d is finite and nonempty, so the indexed supremum is the attained maximum.",
+      "dependencies": "Definition 7 and Eq. (9a), p. 4, supply this condition. Mathlib supplies Real.sqrt, real suprema and finite sums.",
+      "hypotheses": "The distinctness condition agrees with the paper’s count of d(d−1) inequalities over the two families. Swapping k and l gives the same inequality by commutativity of real multiplication.",
+      "nonvacuity": "For d = 2 the flat matrix gives two overlaps of 1/2 and equality. The identity gives all zero overlaps for distinct columns.",
+      "quantifiers": "For every pair of distinct columns k and l, take the maximum and the sum over all rows j.",
+      "scope_and_credit": "This is the column clause of the authors’ definition. The row clause independently imposes Eq. (9b).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There are no distinct rows in dimensions zero and one. A zero overlap and equality in the inequality are allowed.",
+      "clause": "row-bracelet-inequalities",
+      "conclusion": "Twice the largest row overlap is at most the full sum of row overlaps.",
+      "definitions": "The row overlap applies Real.sqrt to the product of the real entries in the two rows in the same column. Finite nonempty indexing identifies the supremum with the maximum.",
+      "dependencies": "Definition 7 and Eq. (9b), p. 4, give the row family, with the same Mathlib real square root and finite sum as the column family.",
+      "hypotheses": "The rows must be distinct and the hypotheses include bistochasticity. Interchanging the two rows leaves the inequality the same.",
+      "nonvacuity": "The identity has disjoint support between distinct rows. At d = 2 the flat matrix gives two overlap terms of 1/2.",
+      "quantifiers": "For every pair of distinct rows j and k, take the maximum and the sum over all columns l.",
+      "scope_and_credit": "The two families together are the bracelet conditions of the original four authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension zero the empty identity has no row or column indices. In dimension one its only entry is one.",
+      "clause": "identity",
+      "conclusion": "The identity is bistochastic and has zero overlap between any distinct rows and between any distinct columns, so it is in the class.",
+      "definitions": "The notation 1 is Mathlib’s matrix identity, with ones on the diagonal and zeros elsewhere.",
+      "dependencies": "Conjecture 9 explicitly requires I_d. Mathlib supplies the ambient matrix monoid.",
+      "hypotheses": "Identity membership is asserted unconditionally at each dimension.",
+      "nonvacuity": "This clause supplies an explicit member for every dimension and makes the product assertion applicable at every dimension.",
+      "quantifiers": "For each dimension the first conjunct is identity membership.",
+      "scope_and_credit": "The first conjunct preserves the identity requirement from the 2021 conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero entries are allowed. Dimensions one and zero each have a single admissible factor and a corresponding trivial product.",
+      "clause": "ordinary-product-closure",
+      "conclusion": "The product satisfies nonnegativity, row and column normalization, and both bracelet families.",
+      "definitions": "Mathlib matrix multiplication has entry (j,k) equal to the sum of A(j,l)B(l,k) over l. Its associativity supplies the remaining monoid law.",
+      "dependencies": "Conjecture 9 asks for ordinary multiplication. Mathlib supplies it. The fixed TrureTuring theorem bracelet_monoid proves the exact product assertion and its identity conjunct.",
+      "hypotheses": "The only factor hypotheses are membership of A and B in the full bracelet bistochastic class.",
+      "nonvacuity": "Distinct 2-by-2 factors such as the identity and the permutation swapping the two indices satisfy both premises. The statement also includes the pair with A = B.",
+      "quantifiers": "For each dimension, both input matrices are universally quantified, in the stated factor order.",
+      "scope_and_credit": "Theorem 8 of the original preprint treats a factorisable factor. The later TrureTuring declaration at 63185f022feaf2e0fd83ec4ad53ca657f4ea77f2 settles the unrestricted assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7571d1b715ebe224898f7c190e3df9ee044589f1d5ca17c2995202011e341f96",
+  "repository": "lean4human/L4H-20261209-022629-1422-BraceletBistochasticMatrixMonoid",
+  "reviewer_operation": "site-review-10_YNqPkuHkMORg8o4_RPE4t66DByO7CtkJ536oRujk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Definition 1 and Eq. (3) require entrywise nonnegativity and both families of unit sums. Definition 7 and Eqs. (9a) and (9b) add all distinct column and row overlap inequalities. Each is present in the frozen target. Its identity conjunct and universally quantified product conjunct match both requirements of Conjecture 9. Associativity is inherited from ordinary matrix multiplication. Relabeling preserves all expressions, and the extra d = 0 case follows from uniqueness of the empty matrix and its vacuous entry and pair conditions. Theorem 8 and the original numerical observations leave general closure open in arXiv v1. The fixed later proof supplies both conjuncts for every dimension.",
+  "source_digest": "586fa59293b6cb05b1ea154cf1c103ba3f6709bd082c42fab3b7d2fa2c51a1f5",
+  "target_id": "proposition"
+}
