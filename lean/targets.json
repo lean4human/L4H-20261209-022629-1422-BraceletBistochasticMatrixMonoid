@@ -9,5 +9,36 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-022629-1422-BraceletBistochasticMatrixMonoid",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $d$, does the set $L_d$ of real $d\\times d$ bracelet bistochastic matrices form a monoid under ordinary matrix multiplication? The conjecture asserts that $I_d\\in L_d$ and that $AB\\in L_d$ for every $A,B\\in L_d$.",
+          "title": "The monoid conjecture for bracelet bistochastic matrices (Conjecture 9)",
+          "value": "Closure makes the row and column bracelet inequalities stable under composition of bistochastic transitions. Via the equalities $L_3=U_3$ and $C_4\\cap L_4=C_4\\cap U_4$, noted in § V, it also yields monoids of all order-three unistochastic matrices and of the circulant order-four unistochastic matrices."
+        },
+        "zh": {
+          "statement": "对每个正整数 $d$，实 $d\\times d$ 手链双随机矩阵的集合 $L_d$ 在普通矩阵乘法下是否构成幺半群？该猜想断言 $I_d\\in L_d$，并且对任意 $A,B\\in L_d$，有 $AB\\in L_d$。",
+          "title": "手链双随机矩阵的幺半群猜想（猜想 9）",
+          "value": "闭包性说明双随机转移复合后仍满足行与列的手链不等式。利用第 V 节所述的等式 $L_3=U_3$ 和 $C_4\\cap L_4=C_4\\cap U_4$，还可推出三阶酉随机矩阵与四阶循环酉随机矩阵各自构成幺半群。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Grzegorz Rajchel-Mieldzioć",
+          "Kamil Korzekwa",
+          "Zbigniew Puchała",
+          "Karol Życzkowski"
+        ],
+        "locator": "§ III.A, Conjecture 9 (p. 5). Definition 1, Eq. (3) (p. 3), and Definition 7, Eqs. (9a)–(9b) (p. 4).",
+        "path": "README.md",
+        "prior_credit": "In arXiv:2101.11288v1, Rajchel-Mieldzioć, Korzekwa, Puchała and Życzkowski prove in Theorem 8 that a factorisable bistochastic matrix and a bracelet matrix have bracelet products in both orders. They report numerical evidence for full bracelet closure, highlighting d = 3 in § IV.A. The d = 1 case is a singleton and § V gives L₂ = B₂, so closure in d = 2 follows from bistochastic closure. The proof after Lemma 21 establishes closure for the circulant subfamily at d = 3. TrureTuring later formalized all-dimensional identity membership and product closure in the pinned declaration cited below.",
+        "revision": "28488f0c59ccb7408801bf90706f275930993d76",
+        "sha256": "586fa59293b6cb05b1ea154cf1c103ba3f6709bd082c42fab3b7d2fa2c51a1f5"
+      },
+      "state": "preparing",
+      "target_digest": "79051b90c194357ead375a51eae3ccc4449aa2317c6a7ed806aa7fa9d1023384"
+    }
+  }
 }
