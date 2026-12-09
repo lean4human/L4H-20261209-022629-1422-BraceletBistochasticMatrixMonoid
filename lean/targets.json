@@ -24,6 +24,30 @@
           "value": "闭包性说明双随机转移复合后仍满足行与列的手链不等式。利用第 V 节所述的等式 $L_3=U_3$ 和 $C_4\\cap L_4=C_4\\cap U_4$，还可推出三阶酉随机矩阵与四阶循环酉随机矩阵各自构成幺半群。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty matrix at d = 0 is unique and is the identity. Both pair conditions are vacuous at d = 0 and d = 1. Zero overlaps and equality in the bounds are included.",
+        "correspondence": {
+          "conclusion": "The identity is in L_d, and for every such pair the ordinary product AB is in L_d.",
+          "correspondence": "Relabel 1,…,d by Fin d. The Mathlib doubly stochastic predicate expands to Eq. (3). Each finite supremum equals the maximum as a pair exists only in a nonempty index type. Matrix associativity gives the monoid law, so identity membership and ordinary product closure express the full conjecture.",
+          "definitions": "A bracelet matrix is real, square and bistochastic, with the column and row overlap inequalities of Eqs. (9a) and (9b).",
+          "hypotheses": "For the product, both real factors have the same order d and each satisfies the full bracelet predicate. The identity assertion has no membership premise.",
+          "reviewer": "site-review-10_YNqPkuHkMORg8o4_RPE4t66DByO7CtkJ536oRujk",
+          "scope": "Every positive dimension, with a trivial zero-dimensional extension. Section V’s two circulant lift questions and star-shapedness questions, and Section IV.B’s doubly circulant monoid conjecture, have separate claims and different predicates.",
+          "source_statement": "arXiv:2101.11288v1, § III.A, Conjecture 9, printed and PDF page 5. Definitions 1 and 7 are printed and PDF pages 3 and 4."
+        },
+        "dependencies": "The original proposition uses Mathlib for real square roots, doubly stochastic matrices and matrix multiplication. The later proof is a single application of the pinned TrureTuring bracelet_monoid declaration.",
+        "domains": "Natural d, matrices Fin d × Fin d over the reals, real entry products and real square roots. Distinct-index conditions are universal within the chosen dimension.",
+        "evidence": {
+          "audit_sha256": "88ccd6b28ab0ef445d7c1bbb10c77e7cd89d9b2a562b7214fbc7a29486e72413",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7571d1b715ebe224898f7c190e3df9ee044589f1d5ca17c2995202011e341f96"
+        },
+        "nonvacuity": "Identity and permutation matrices are members in every dimension, and the order-two flat matrix gives an instance with nonzero overlap in both inequality families.",
+        "preparer": "site-publication-28488f0c59ccb7408801bf90706f275930993d76",
+        "reviewer": "site-review-10_YNqPkuHkMORg8o4_RPE4t66DByO7CtkJ536oRujk",
+        "source_sha256": "586fa59293b6cb05b1ea154cf1c103ba3f6709bd082c42fab3b7d2fa2c51a1f5",
+        "target_digest": "79051b90c194357ead375a51eae3ccc4449aa2317c6a7ed806aa7fa9d1023384"
+      },
       "source": {
         "authors": [
           "Grzegorz Rajchel-Mieldzioć",
@@ -37,7 +61,7 @@
         "revision": "28488f0c59ccb7408801bf90706f275930993d76",
         "sha256": "586fa59293b6cb05b1ea154cf1c103ba3f6709bd082c42fab3b7d2fa2c51a1f5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "79051b90c194357ead375a51eae3ccc4449aa2317c6a7ed806aa7fa9d1023384"
     }
   }
